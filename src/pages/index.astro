@@ -1,0 +1,115 @@
+---
+import Icon from "../components/Icon.astro";
+import Projects from "../components/Projects.astro";
+import Resume from "../components/Resume.astro";
+import "../styles/site.css";
+
+const github = "https://github.com/simonteague6";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#212121" />
+    <meta
+      name="description"
+      content="Simon Teague’s projects, résumé, and contact information. I study computer science at UTSA and build developer tools in San Antonio."
+    />
+    <link rel="icon" href="/monogram.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/source-serif-4.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/source-sans-3.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>Simon Teague — Projects & Résumé</title>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header>
+      <img
+        class="monogram"
+        src="/monogram.svg"
+        width="54"
+        height="48"
+        alt="Simon Teague"
+      />
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#resume">Résumé</a>
+        <a href="#contact">Contact</a>
+        <a class="github" href={github} aria-label="Simon on GitHub">
+          <Icon name="github" />
+        </a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div>
+          <h1>Simon Teague</h1>
+          <p>
+            I study computer science at UTSA. I’m interested in backend systems,
+            AI, and building tools I use myself.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#projects">
+              View projects <Icon name="down" />
+            </a>
+            <a href="/simon_teague_resume.pdf" download>
+              Download résumé <Icon name="download" />
+            </a>
+          </div>
+        </div>
+        <img
+          class="study"
+          src="/study.webp"
+          alt=""
+          width="1350"
+          height="1000"
+          fetchpriority="high"
+        />
+      </div>
+      <Projects />
+      <Resume />
+    </main>
+    <footer id="contact">
+      <h2>Contact</h2>
+      <div class="reach">
+        <div>
+          <p>
+            I’m looking for a software engineering internship for summer 2027.
+          </p>
+          <a class="email" href="mailto:simon@dashf.com">
+            simon@dashf.com <Icon name="external" />
+          </a>
+        </div>
+        <div class="profiles">
+          <a href={github}>
+            GitHub <Icon name="external" />
+          </a>
+          <a href="https://www.linkedin.com/in/simon-teague-596184381/">
+            LinkedIn <Icon name="external" />
+          </a>
+        </div>
+      </div>
+      <div class="colophon">
+        <span>Simon Teague · San Antonio, TX</span>
+        <a href="#top">
+          Back to top <Icon name="up" />
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,226 @@
+---
+import { projects } from "../data/projects";
+import Icon from "./Icon.astro";
+---
+
+<section id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">Projects</h2>
+  {projects.map((project, index) => (
+    <details open={index === 0}>
+      <summary>
+        <img
+          src={`/marks/${project.illustration}.svg`}
+          width="92"
+          height="76"
+          loading={index === 0 ? "eager" : "lazy"}
+          alt=""
+        />
+        <span class="name">{project.name}</span>
+        <span class="summary">{project.summary}</span>
+        <svg
+          class="toggle"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          aria-hidden="true"
+        >
+          <path d="M2 11h18" />
+          <path d="M11 2v18" />
+        </svg>
+      </summary>
+      <div class="description">
+        <p>{project.description}</p>
+        {(project.tools || project.source) && (
+          <div class="notes">
+            {project.tools}
+            {project.source && (
+              <a
+                href={project.source}
+                aria-label={`View ${project.name} on GitHub`}
+              >
+                View on GitHub <Icon name="external" />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </details>
+  ))}
+</section>
+
+<style>
+  section {
+    --mark: clamp(4.5rem, 7vw, 5.75rem);
+    --gap: clamp(1rem, 2.3vw, 2rem);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: var(--mark) 1fr 38% auto;
+    align-items: center;
+    gap: var(--gap);
+    padding-block: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:focus-visible {
+    outline: none;
+  }
+
+  summary:focus-visible .toggle {
+    outline: 2px solid var(--wheat);
+    outline-offset: 5px;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+
+  .name {
+    color: var(--paper);
+    font: 480 clamp(1.375rem, 2.2vw, 1.75rem) / 1.16 var(--serif);
+    letter-spacing: -0.025em;
+    transition: color 160ms;
+  }
+
+  .summary {
+    color: var(--muted);
+  }
+
+  .toggle {
+    margin-right: 0.4rem;
+    stroke: var(--wheat);
+    stroke-width: 1.5;
+  }
+
+  .toggle path:last-child {
+    transform-origin: center;
+    transition: transform 240ms var(--ease);
+  }
+
+  [open] .toggle path:last-child {
+    transform: rotate(90deg);
+  }
+
+  summary:is(:hover, :focus-visible) .name {
+    color: var(--wheat);
+  }
+
+  .description {
+    padding: 0 2rem 1.75rem calc(var(--mark) + var(--gap));
+  }
+
+  .description p {
+    max-width: 70ch;
+    text-wrap: pretty;
+  }
+
+  .notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: var(--muted);
+  }
+
+  .notes a {
+    color: var(--sage);
+    gap: 0.3em;
+  }
+
+  .notes a :global(svg) {
+    width: 0.95em;
+  }
+
+  @supports selector(details::details-content) and
+    (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      summary {
+        transition: padding-bottom 300ms var(--ease);
+      }
+
+      details::details-content {
+        interpolate-size: allow-keywords;
+        height: 0;
+        overflow: clip;
+        opacity: 0;
+        transition:
+          height 300ms var(--ease),
+          opacity 200ms ease,
+          content-visibility 300ms allow-discrete;
+      }
+
+      details[open]::details-content {
+        height: auto;
+        opacity: 1;
+      }
+    }
+  }
+
+  @media (width > 52rem) {
+    img {
+      margin-block: -0.6rem;
+    }
+
+    [open] summary {
+      padding-bottom: 0;
+    }
+  }
+
+  @media (max-width: 52rem) {
+    section {
+      --mark: clamp(3.25rem, 15vw, 4.5rem);
+      --gap: clamp(0.65rem, 3.5vw, 1.25rem);
+    }
+
+    summary {
+      grid-template-columns: var(--mark) 1fr auto;
+      row-gap: 0.3rem;
+      padding-block: 1.125rem;
+    }
+
+    img,
+    .toggle {
+      grid-row: 1 / 3;
+    }
+
+    .name {
+      align-self: end;
+    }
+
+    .summary {
+      grid-column: 2;
+      align-self: start;
+      font-size: 0.95rem;
+      line-height: 1.25;
+    }
+
+    .toggle {
+      grid-column: 3;
+      margin: 0;
+      width: 1.125rem;
+    }
+
+    .description {
+      padding-right: 0;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .description {
+      padding-left: 0;
+    }
+  }
+</style>

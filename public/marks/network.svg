@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 76" stroke="#d9bc89" stroke-width="1.45" fill="none" stroke-linecap="round">
+  <defs>
+    <pattern id="hatch" width="3" height="4" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0v4" stroke="#d9bc89" stroke-width="1.4"/>
+    </pattern>
+    <g id="node">
+      <circle r="6.4" fill="#353125"/>
+      <path d="M-6 2Q1 3 2-6A6.3 6.3 0 1 1-6 2Z" stroke-width=".6" fill="url(#hatch)"/>
+      <path d="M-4-1q.5-2.3 3-3" stroke-width="1"/>
+    </g>
+  </defs>
+  <path d="m14 22 29-11 33 27-33 27-29-11 29-43m0 54L14 22l29 16-29 16m29-16h33" stroke="#b8bd80"/>
+  <path d="m14 25 29 16m0-27 31 26M16 55l26-14m2 21 29-25m-58-18 27-11m-28 49 27 11" stroke-width=".7"/>
+  <use href="#node" x="14" y="22"/>
+  <use href="#node" x="14" y="54"/>
+  <use href="#node" x="43" y="11"/>
+  <use href="#node" x="43" y="38"/>
+  <use href="#node" x="43" y="65"/>
+  <g transform="translate(76 38)" stroke="#bdc786">
+    <circle r="10" fill="#414831"/>
+    <use href="#node"/>
+  </g>
+</svg>

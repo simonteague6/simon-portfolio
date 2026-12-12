@@ -1,0 +1,126 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<section id="resume" aria-labelledby="resume-title">
+  <div class="heading">
+    <h2 id="resume-title">Résumé</h2>
+    <a href="/simon_teague_resume.pdf" download>
+      Download PDF <Icon name="download" />
+    </a>
+  </div>
+  <div class="experience">
+    <div>
+      <h3>Education</h3>
+      <p class="institution">University of Texas at San Antonio</p>
+      <p>B.S. in Computer Science, expected May 2029</p>
+      <p>Major GPA: 3.89 / 4.00</p>
+      <p class="detail">
+        Coursework includes Data Structures, Applied Linear Algebra,
+        Object-Oriented Programming, and Programming in C.
+      </p>
+    </div>
+    <div>
+      <h3>Leadership</h3>
+      <p class="institution">Rowdy Creators, ACM at UTSA</p>
+      <p>Project Advisor, August 2026–present</p>
+      <p class="detail">
+        I help students get started with FastAPI in weekly sessions. I set up
+        the starter repo with templates, CI, just recipes, and 22
+        beginner-friendly issues.
+      </p>
+    </div>
+  </div>
+  <h3>Skills</h3>
+  <dl>
+    <dt>Languages</dt>
+    <dd>Python, Go, Java, JavaScript, C, Bash, TypeScript</dd>
+    <dt>Web</dt>
+    <dd>FastAPI, React, Flask, Astro, Node.js, Hono, SQLite</dd>
+    <dt>Infrastructure</dt>
+    <dd>
+      Linux, Docker Compose, Git, GitHub Actions, Playwright, AWS, Tailscale,
+      Cloudflare Tunnel
+    </dd>
+    <dt>AI tooling</dt>
+    <dd>Agent orchestration, context engineering, MCP servers, agent skills</dd>
+  </dl>
+</section>
+
+<style>
+  .heading {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  h2 {
+    flex: 1;
+    margin: 0;
+  }
+
+  a {
+    color: var(--sage);
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .experience {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 7%;
+    margin: 2.25rem 0;
+  }
+
+  h3 {
+    color: var(--wheat);
+    font: 480 1.625rem/1.25 var(--serif);
+    letter-spacing: -0.02em;
+    margin: 0 0 0.85rem;
+  }
+
+  .institution {
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 0.15rem;
+  }
+
+  .detail {
+    margin-top: 0.75rem;
+    max-width: 54ch;
+    text-wrap: pretty;
+  }
+
+  dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 2rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  dt {
+    font-weight: 600;
+    color: var(--paper);
+  }
+
+  @media (max-width: 48rem) {
+    .experience,
+    dl {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    dl {
+      gap: 0;
+    }
+
+    dd + dt {
+      margin-top: 1rem;
+    }
+  }
+</style>
