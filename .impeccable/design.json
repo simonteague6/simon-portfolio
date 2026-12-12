@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T17:55:01Z",
+  "title": "Design System: Simon Teague",
+  "extensions": {
+    "colorMeta": {
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal",
+        "canonical": "#212121",
+        "tonalRamp": ["#0b0b0b", "#252525", "#424242", "#616161", "#828282", "#a5a5a5", "#c9c9c9", "#eeeeee"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ivory paper",
+        "canonical": "#f6edd9",
+        "tonalRamp": ["#0d0b08", "#28251c", "#484134", "#68604f", "#8a8270", "#aca494", "#cec9bd", "#f1eee9"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Body ink",
+        "canonical": "#dbd5c7",
+        "tonalRamp": ["#0c0b09", "#27251f", "#464238", "#666155", "#878275", "#a9a599", "#ccc9c1", "#f0eeea"]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted ink",
+        "canonical": "#bdb5a4",
+        "tonalRamp": ["#0c0b08", "#28251d", "#474135", "#686051", "#898271", "#aba496", "#cdc9bf", "#f0eee9"]
+      },
+      "wheat": {
+        "role": "secondary",
+        "displayName": "Wheat",
+        "canonical": "#e0c698",
+        "tonalRamp": ["#0f0a02", "#2f230d", "#513f1b", "#755d32", "#977f53", "#b7a27c", "#d6c7ad", "#f5eee1"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Wheat rule",
+        "canonical": "rgb(224 198 152 / 23%)",
+        "tonalRamp": ["#0f0a023b", "#2f230d3b", "#513f1b3b", "#755d323b", "#977f533b", "#b7a27c3b", "#d6c7ad3b", "#f5eee13b"]
+      },
+      "olive": {
+        "role": "primary",
+        "displayName": "Olive",
+        "canonical": "#757f4b",
+        "tonalRamp": ["#0a0c02", "#23280e", "#3f461d", "#5e6734", "#7e8954", "#a1ab7e", "#c6cdae", "#edf1e2"]
+      },
+      "olive-hover": {
+        "role": "primary",
+        "displayName": "Deep olive",
+        "canonical": "#69743e",
+        "tonalRamp": ["#0a0c02", "#23280d", "#3e471b", "#5d6732", "#7d8952", "#a0ab7c", "#c6cead", "#edf1e1"]
+      },
+      "sage": {
+        "role": "primary",
+        "displayName": "Sage",
+        "canonical": "#c3ce8f",
+        "tonalRamp": ["#0b0c01", "#242809", "#404715", "#5f672b", "#7f894c", "#a2ab77", "#c7ceaa", "#edf1e0"]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Button cream",
+        "canonical": "#fffdf3",
+        "tonalRamp": ["#0b0b09", "#262521", "#43423b", "#636159", "#84827a", "#a7a59d", "#cac9c4", "#efeeec"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Simon’s name in the introduction." },
+      "section": { "displayName": "Section", "purpose": "Ruled headings for Projects, Résumé and Contact." },
+      "project": { "displayName": "Project", "purpose": "Names in the project register." },
+      "body": { "displayName": "Body", "purpose": "Descriptions and résumé copy." },
+      "email": { "displayName": "Email", "purpose": "Contact address." }
+    },
+    "shadows": [
+      { "name": "primary", "value": "inset 0 1px 0 #f8eaba40, 0 2px 5px #15130855", "purpose": "Highlight and shadow on View projects." },
+      { "name": "primary-hover", "value": "inset 0 1px 0 #f8eaba66, 0 3px 8px #15130870", "purpose": "Brighten the edge on hover." }
+    ],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Arrow, toggle and disclosure expansion." },
+      { "name": "link", "value": "180ms", "purpose": "Color and underline." },
+      { "name": "primary", "value": "200ms", "purpose": "Fill and shadow." },
+      { "name": "toggle", "value": "240ms", "purpose": "Rotate the vertical stroke 90 degrees." },
+      { "name": "travel", "value": "300ms", "purpose": "Move the arrow and expand supported disclosures." }
+    ],
+    "breakpoints": [
+      { "name": "compact-actions", "value": "62rem" },
+      { "name": "stack-summary", "value": "52rem" },
+      { "name": "stack-resume", "value": "48rem" },
+      { "name": "stack-intro", "value": "46rem" },
+      { "name": "flush-description", "value": "36rem" },
+      { "name": "compact-nav", "value": "23rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Section navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Three in-page links in the header.",
+      "html": "<nav class='ds-nav' aria-label='Main'><a href='#projects'>Projects</a><a href='#resume'>Résumé</a><a href='#contact'>Contact</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:clamp(1.5rem,3vw,2.5rem);font:475 1.125rem/1.52 'Source Sans 3',sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--paper,#f6edd9);text-decoration:underline 1px transparent;text-underline-offset:.3em}.ds-nav a:is(:hover,:focus-visible,:active){text-decoration-color:currentColor}.ds-nav a:focus-visible{outline:2px solid var(--wheat,#e0c698);outline-offset:5px}@media(max-width:46rem){.ds-nav{font-size:1rem;gap:clamp(.625rem,4vw,1.25rem)}}@media(prefers-reduced-motion:no-preference){.ds-nav a{transition:text-decoration-color 180ms}}"
+    },
+    {
+      "name": "View projects",
+      "kind": "button",
+      "refersTo": "primary",
+      "description": "The only filled action, linking to the register.",
+      "html": "<a class='ds-primary' href='#projects'>View projects<svg aria-hidden='true' viewBox='0 0 24 24' width='1.15em' height='1.15em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v17m-7-7 7 7 7-7'/></svg></a>",
+      "css": ".ds-primary{display:inline-flex;box-sizing:border-box;align-items:center;gap:.75rem;min-height:3rem;padding:.65rem 1.35rem;background:linear-gradient(#0001,#0002),var(--olive,#757f4b);color:#fffdf3;border-radius:.4rem;box-shadow:inset 0 1px 0 #f8eaba40,0 2px 5px #15130855;font:600 1.125rem/1.52 'Source Sans 3',sans-serif;text-decoration:none}.ds-primary:is(:hover,:active){background-color:#69743e;box-shadow:inset 0 1px 0 #f8eaba66,0 3px 8px #15130870}.ds-primary:hover svg{transform:translateY(2px)}.ds-primary:focus-visible{outline:2px solid var(--wheat,#e0c698);outline-offset:5px}@media(max-width:62rem){.ds-primary{padding-inline:1rem;font-size:1rem}}@media(prefers-reduced-motion:no-preference){.ds-primary{transition:background-color 200ms,box-shadow 200ms}.ds-primary svg{transition:transform 300ms var(--ease,cubic-bezier(.16,1,.3,1))}}"
+    },
+    {
+      "name": "Download résumé",
+      "kind": "custom",
+      "refersTo": "download",
+      "description": "Unfilled companion link in the introduction.",
+      "html": "<a class='ds-download' href='/simon_teague_resume.pdf' download>Download résumé<svg aria-hidden='true' viewBox='0 0 24 24' width='1.15em' height='1.15em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5'/></svg></a>",
+      "css": ".ds-download{display:inline-flex;align-items:center;gap:.5em;min-height:3rem;font:550 1.125rem/1.52 'Source Sans 3',sans-serif;color:var(--paper,#f6edd9);text-decoration:underline 1px transparent;text-underline-offset:.3em}.ds-download:is(:hover,:focus-visible,:active){text-decoration-color:currentColor}.ds-download:focus-visible{outline:2px solid var(--wheat,#e0c698);outline-offset:5px}@media(max-width:62rem){.ds-download{font-size:1rem}}@media(prefers-reduced-motion:no-preference){.ds-download{transition:text-decoration-color 180ms}}"
+    },
+    {
+      "name": "Ruled heading",
+      "kind": "custom",
+      "refersTo": "section-heading",
+      "description": "A fine line fills the space after the section name.",
+      "html": "<h2 class='ds-section'>Projects</h2>",
+      "css": ".ds-section{display:flex;align-items:center;gap:1.5rem;margin:0 0 1rem;font:475 clamp(2.25rem,3.5vw,3rem)/1.08 var(--serif,'Source Serif 4',Georgia,serif);letter-spacing:-.035em;color:var(--paper,#f6edd9)}.ds-section::after{content:'';flex:1;border-top:1px solid rgb(224 198 152 / 35%);margin-top:.22em}@media(max-width:23rem){.ds-section{gap:.75rem}}"
+    },
+    {
+      "name": "Project disclosure",
+      "kind": "custom",
+      "refersTo": "project-name",
+      "description": "An illustrated entry opens in place, keeping the title and summary visible.",
+      "html": "<details class='ds-project'><summary><svg aria-hidden='true' viewBox='0 0 92 76' stroke='#d8bc89' fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.45'><defs><pattern id='ds-hatch' width='3' height='4' patternUnits='userSpaceOnUse' patternTransform='rotate(32)'><path d='M0 0v4' stroke='#ccaf7a' stroke-width='1.2'/></pattern></defs><path d='M13 12 33 6l43 5q5 1 5 6v31l-18 9-52-6Z' fill='#3a3628'/><path d='m58 16 19-4q4 0 4 6v30l-19 9Z' fill='url(#ds-hatch)'/><path d='M19 13 34 9l36 4-13 3M68 24l10-4m-10 7 10-4m-10 7 10-4m-10 7 10-4m-10 7 10-4' stroke-width='.95'/><path d='M10 17q0-6 6-5l43 4q5 0 5 6v32q0 4-5 3l-45-5q-4-1-4-5Z' fill='#433c2e'/><path d='M15 18q1-3 5-2l35 3q5 0 5 5v23q0 4-5 4l-37-4q-4 0-4-5Z' stroke-width='1'/><path d='M18 23q0-4 4-4l29 3q5 0 5 5v15q0 6-5 5l-29-3q-4 0-4-5Z' stroke='#bfc288' fill='#282d21'/><path d='m24 26 6 5-6 4m11 1 8 1' stroke='#cfda92' stroke-width='2.3'/><path d='M20 34v6l2 2 29 3m-1-21 4 1v4M16 50l7 1m31 3h4' stroke-width='.9'/><path d='M18 53 6 60v4l50 7 14-8v-4Z' fill='#413c2c'/><path d='m6 60 50 7 14-8M56 67v4M15 59l44 6M19 57l42 6M23 55l41 6M19 59l5-3m0 4 4-3m1 4 5-4m1 4 4-3m1 4 4-3m1 4 4-3m1 4 4-3m1 4 5-4' stroke-width='1'/></svg><span class='ds-name'>psst</span><span class='ds-summary'>Internship search in the terminal</span><svg class='ds-toggle' aria-hidden='true' viewBox='0 0 22 22' width='22' height='22'><path d='M2 11h18'/><path d='M11 2v18'/></svg></summary><p>I built psst to work through the SimplifyJobs internship feed from my terminal. It filters listings by profile and remembers which jobs I’ve applied to or dismissed, all on my machine.</p></details>",
+      "css": ".ds-project{--mark:clamp(4.5rem,7vw,5.75rem);--gap:clamp(1rem,2.3vw,2rem);font:400 1.125rem/1.52 'Source Sans 3',sans-serif;color:var(--ink,#dbd5c7);border-bottom:1px solid var(--line,rgb(224 198 152 / 23%))}.ds-project summary{display:grid;grid-template-columns:var(--mark) 1fr 38% auto;align-items:center;gap:var(--gap);padding-block:1.25rem;cursor:pointer;list-style:none}.ds-project summary::-webkit-details-marker{display:none}.ds-name{font:480 clamp(1.375rem,2.2vw,1.75rem)/1.16 var(--serif,'Source Serif 4',Georgia,serif);letter-spacing:-.025em;color:var(--paper,#f6edd9)}.ds-summary{color:var(--muted,#bdb5a4)}.ds-toggle{stroke:var(--wheat,#e0c698);stroke-width:1.5;margin-right:.4rem}.ds-toggle path:last-child{transform-origin:center}.ds-project[open] .ds-toggle path:last-child{transform:rotate(90deg)}.ds-project summary:is(:hover,:focus-visible,:active) .ds-name{color:var(--wheat,#e0c698)}.ds-project summary:focus-visible{outline:none}.ds-project summary:focus-visible .ds-toggle{outline:2px solid var(--wheat,#e0c698);outline-offset:5px}.ds-project p{max-width:70ch;margin:0 2rem 1.75rem calc(var(--mark) + var(--gap))}@media(width>52rem){.ds-project summary svg:first-child{margin-block:-.6rem}.ds-project[open] summary{padding-bottom:0}}@media(max-width:52rem){.ds-project{--mark:clamp(3.25rem,15vw,4.5rem);--gap:clamp(.65rem,3.5vw,1.25rem)}.ds-project summary{grid-template-columns:var(--mark) 1fr auto;row-gap:.3rem;padding-block:1.125rem}.ds-project svg{grid-row:1/3}.ds-name{align-self:end}.ds-summary{grid-column:2;align-self:start;font-size:.95rem;line-height:1.25}.ds-toggle{grid-column:3;margin:0;width:1.125rem}.ds-project p{margin-right:0}}@media(max-width:36rem){.ds-project p{margin-left:0}}@media(prefers-reduced-motion:no-preference){.ds-name{transition:color 160ms}.ds-toggle path:last-child{transition:transform 240ms var(--ease,cubic-bezier(.16,1,.3,1))}}"
+    },
+    {
+      "name": "Contact email",
+      "kind": "custom",
+      "refersTo": "email",
+      "description": "A sage serif mail link below the availability note.",
+      "html": "<a class='ds-email' href='mailto:simon@dashf.com'>simon@dashf.com<svg aria-hidden='true' viewBox='0 0 24 24' width='.95em' height='1.15em' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='M5 19 19 5M6 5h13v13'/></svg></a>",
+      "css": ".ds-email{display:inline-flex;align-items:center;gap:.5em;margin-top:.75rem;font:475 clamp(1.75rem,3vw,2.25rem)/1.08 var(--serif,'Source Serif 4',Georgia,serif);letter-spacing:-.025em;color:var(--sage,#c3ce8f);text-decoration:underline 1px transparent;text-underline-offset:.3em}.ds-email:is(:hover,:focus-visible,:active){text-decoration-color:currentColor}.ds-email:focus-visible{outline:2px solid var(--wheat,#e0c698);outline-offset:5px}@media(prefers-reduced-motion:no-preference){.ds-email{transition:text-decoration-color 180ms}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "A programmer’s study rendered as a botanical plate",
+    "overview": "The green glow of a vintage computer picks up the olive leaves beside it. Fine hatching carries from the study into the small drawings beside each project.\n\nThe page reads like a register. Serif names and thin rules guide the eye down the work, while each entry opens where it sits.",
+    "keyCharacteristics": [
+      "Ivory type on grainy charcoal",
+      "Hand-drawn objects at two scales",
+      "Ruled rows with a single raised action"
+    ],
+    "rules": [
+      {
+        "name": "The Two Greens Rule",
+        "body": "Olive fills the project action. Sage carries text links on charcoal, including the email address, project sources and résumé section download.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do match each illustration key in `src/data/projects.ts` to an SVG filename stem.",
+      "Do keep project descriptions within 70ch and résumé details within 54ch."
+    ],
+    "donts": [
+      "Don't crop the study or frame it in a panel.",
+      "Don't give project rows the primary action’s shadow."
+    ]
+  }
+}
