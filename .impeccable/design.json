@@ -89,7 +89,8 @@
       { "name": "stack-resume", "value": "48rem" },
       { "name": "stack-intro", "value": "46rem" },
       { "name": "flush-description", "value": "36rem" },
-      { "name": "compact-nav", "value": "23rem" }
+      { "name": "stack-nav", "value": "30rem" },
+      { "name": "narrow-actions", "value": "23rem" }
     ]
   },
   "components": [
@@ -97,7 +98,7 @@
       "name": "Section navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Three in-page links in the header.",
+      "description": "Three in-page links beside the social icons, moving to a separate row at 30rem.",
       "html": "<nav class='ds-nav' aria-label='Main'><a href='#projects'>Projects</a><a href='#resume'>Résumé</a><a href='#contact'>Contact</a></nav>",
       "css": ".ds-nav{display:flex;align-items:center;gap:clamp(1.5rem,3vw,2.5rem);font:475 1.125rem/1.52 'Source Sans 3',sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--paper,#f6edd9);text-decoration:underline 1px transparent;text-underline-offset:.3em}.ds-nav a:is(:hover,:focus-visible,:active){text-decoration-color:currentColor}.ds-nav a:focus-visible{outline:2px solid var(--wheat,#e0c698);outline-offset:5px}@media(max-width:46rem){.ds-nav{font-size:1rem;gap:clamp(.625rem,4vw,1.25rem)}}@media(prefers-reduced-motion:no-preference){.ds-nav a{transition:text-decoration-color 180ms}}"
     },
@@ -144,7 +145,7 @@
   ],
   "narrative": {
     "northStar": "A programmer’s study rendered as a botanical plate",
-    "overview": "The green glow of a vintage computer picks up the olive leaves beside it. Fine hatching carries from the study into the small drawings beside each project.\n\nThe page reads like a register. Serif names and thin rules guide the eye down the work, while each entry opens where it sits.",
+    "overview": "A modern laptop sits beside an olive plant. Fine hatching carries from the study into the small drawings beside each project.\n\nThe page reads like a register. Serif names and thin rules guide the eye down the work, while each entry opens where it sits.",
     "keyCharacteristics": [
       "Ivory type on grainy charcoal",
       "Hand-drawn objects at two scales",

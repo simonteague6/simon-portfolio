@@ -79,7 +79,7 @@ components:
 
 **Creative North Star: "A programmer’s study rendered as a botanical plate"**
 
-The green glow of a vintage computer picks up the olive leaves beside it. Fine hatching carries from the study into the small drawings beside each project.
+A modern laptop sits beside an olive plant. Fine hatching carries from the study into the small drawings beside each project.
 
 The page reads like a register. Serif names and thin rules guide the eye down the work, while each entry opens where it sits.
 
@@ -91,7 +91,7 @@ The page reads like a register. Serif names and thin rules guide the eye down th
 
 ## Colors
 
-Edit the shared palette in `src/styles/site.css` under `:root`. Paper marks headings and links, ink carries prose, and muted text holds summaries and notes. Wheat marks focus and résumé subheads; its translucent form (`--line`) divides rows.
+Edit the shared palette in `src/styles/site.css` under `:root`. Paper marks headings and links, ink carries prose, and muted text holds summaries and notes. Wheat marks focus and the Skills heading; its translucent form (`--line`) divides rows.
 
 **The Two Greens Rule.** Olive fills the project action. Sage carries text links on charcoal, including the email address, project sources and résumé section download.
 
@@ -101,7 +101,7 @@ Both variable fonts live in `public/fonts/`. Source Serif 4 sets names, headings
 
 ## Layout
 
-Center the page at `min(88%, 70rem)`. The intro splits evenly between text and art. At 62rem the actions tighten; at 46rem the name switches to `min(14vw, 5rem)` and the study centers below the text at up to 25rem. At 23rem the navigation and actions tighten again.
+Center the page at `min(88%, 70rem)`. The intro splits evenly between text and art. At 62rem the actions tighten; at 46rem the name switches to `min(14vw, 5rem)` and the study centers below the text at up to 25rem. At 30rem the section links move below the monogram and social icons. At 23rem the actions tighten again.
 
 ## Elevation & Depth
 
@@ -113,11 +113,11 @@ The primary action has soft corners. Sections stay open, with a 1px wheat rule a
 
 ## Components
 
-- **Header and actions** (`src/pages/index.astro`): The ST monogram faces three section links and a separated GitHub mark. Text links underline on hover or focus. The résumé download sits beside the filled project action.
-- **Study** (`public/study.webp`): Custom Cairo paths describe the computer, peripherals and olive plant. Engraved hatching, print grain and softened ink edges give the drawing depth. Keep the transparent edges and intrinsic 1540 × 1134 dimensions. See [art notes](art/study.md).
+- **Header and actions** (`src/pages/index.astro`): The ST monogram faces three section links and a group of GitHub, LinkedIn and X icons. Text links underline on hover or focus. The résumé download sits beside the filled project action.
+- **Study** (`public/study.webp`): A modern laptop and olive plant share the desk. Engraved hatching, print grain and softened ink edges give the drawing depth. Keep the transparent edges and intrinsic 1540 × 1134 dimensions. See [art notes](art/study.md).
 - **Projects** (`src/components/Projects.astro`): Native disclosures pair a 92 × 76 SVG from `public/marks/` with a name, summary and plus that turns into a minus. The first entry opens by default. Hover or focus warms the name; focus outlines the toggle. At 52rem the summary drops below the name. At 36rem the description loses its indent.
-- **Résumé** (`src/components/Resume.astro`): A sage PDF link ends the heading rule. Education and leadership share two columns above a skills definition list. Both grids stack at 48rem.
-- **Contact** (`src/pages/index.astro`): The email and profile links wrap above a ruled colophon with a back-to-top link.
+- **Résumé** (`src/components/Resume.astro`): A sage PDF link ends the heading rule. One short paragraph covers education and advising. The skills definition list stacks at 48rem.
+- **Contact** (`src/pages/index.astro`): The page ends with the email and a row of GitHub, LinkedIn and X links. On narrow screens the row wraps below the email.
 
 ## Do's and Don'ts
 

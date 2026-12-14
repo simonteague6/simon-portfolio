@@ -9,28 +9,11 @@ import Icon from "./Icon.astro";
       Download PDF <Icon name="download" />
     </a>
   </div>
-  <div class="experience">
-    <div>
-      <h3>Education</h3>
-      <p class="institution">University of Texas at San Antonio</p>
-      <p>B.S. in Computer Science, expected May 2029</p>
-      <p>Major GPA: 3.89 / 4.00</p>
-      <p class="detail">
-        Coursework includes Data Structures, Applied Linear Algebra,
-        Object-Oriented Programming, and Programming in C.
-      </p>
-    </div>
-    <div>
-      <h3>Leadership</h3>
-      <p class="institution">Rowdy Creators, ACM at UTSA</p>
-      <p>Project Advisor, August 2026–present</p>
-      <p class="detail">
-        I help students get started with FastAPI in weekly sessions. I set up
-        the starter repo with templates, CI, just recipes, and 22
-        beginner-friendly issues.
-      </p>
-    </div>
-  </div>
+  <p>
+    I’m studying computer science at UTSA and expect to graduate in May 2029. As
+    a project advisor with ACM’s Rowdy Creators, I help students build their
+    first APIs.
+  </p>
   <h3>Skills</h3>
   <dl>
     <dt>Languages</dt>
@@ -65,11 +48,10 @@ import Icon from "./Icon.astro";
     white-space: nowrap;
   }
 
-  .experience {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem 7%;
-    margin: 2.25rem 0;
+  p {
+    margin: 1.5rem 0 2rem;
+    max-width: 54ch;
+    text-wrap: pretty;
   }
 
   h3 {
@@ -77,19 +59,6 @@ import Icon from "./Icon.astro";
     font: 480 1.625rem/1.25 var(--serif);
     letter-spacing: -0.02em;
     margin: 0 0 0.85rem;
-  }
-
-  .institution {
-    color: var(--paper);
-    font-weight: 600;
-    font-size: 1.2rem;
-    margin-bottom: 0.15rem;
-  }
-
-  .detail {
-    margin-top: 0.75rem;
-    max-width: 54ch;
-    text-wrap: pretty;
   }
 
   dl {
@@ -109,13 +78,8 @@ import Icon from "./Icon.astro";
   }
 
   @media (max-width: 48rem) {
-    .experience,
     dl {
       grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    dl {
       gap: 0;
     }
 

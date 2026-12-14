@@ -4,7 +4,14 @@ import Projects from "../components/Projects.astro";
 import Resume from "../components/Resume.astro";
 import "../styles/site.css";
 
-const github = "https://github.com/simonteague6";
+const profiles = [
+  { name: "GitHub", href: "https://github.com/simonteague6" },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/simon-teague-596184381/",
+  },
+  { name: "X", href: "https://x.com/SimonTeague6" },
+] as const;
 ---
 
 <!doctype html>
@@ -34,7 +41,7 @@ const github = "https://github.com/simonteague6";
     />
     <title>Simon Teague — Projects & Résumé</title>
   </head>
-  <body id="top">
+  <body>
     <a class="skip" href="#main">
       Skip to content
     </a>
@@ -50,10 +57,14 @@ const github = "https://github.com/simonteague6";
         <a href="#projects">Projects</a>
         <a href="#resume">Résumé</a>
         <a href="#contact">Contact</a>
-        <a class="github" href={github} aria-label="Simon on GitHub">
-          <Icon name="github" />
-        </a>
       </nav>
+      <div class="socials">
+        {profiles.map(({ name, href }) => (
+          <a href={href} aria-label={`Simon on ${name}`}>
+            <Icon name={name} />
+          </a>
+        ))}
+      </div>
     </header>
     <main id="main">
       <div class="intro">
@@ -96,19 +107,12 @@ const github = "https://github.com/simonteague6";
           </a>
         </div>
         <div class="profiles">
-          <a href={github}>
-            GitHub <Icon name="external" />
-          </a>
-          <a href="https://www.linkedin.com/in/simon-teague-596184381/">
-            LinkedIn <Icon name="external" />
-          </a>
+          {profiles.map(({ name, href }) => (
+            <a href={href}>
+              {name} <Icon name="external" />
+            </a>
+          ))}
         </div>
-      </div>
-      <div class="colophon">
-        <span>Simon Teague · San Antonio, TX</span>
-        <a href="#top">
-          Back to top <Icon name="up" />
-        </a>
       </div>
     </footer>
   </body>

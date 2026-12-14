@@ -30,7 +30,7 @@ import Icon from "./Icon.astro";
       </summary>
       <div class="description">
         <p>{project.description}</p>
-        {(project.tools || project.source) && (
+        {(project.tools || project.source || project.archive) && (
           <div class="notes">
             {project.tools}
             {project.source && (
@@ -39,6 +39,11 @@ import Icon from "./Icon.astro";
                 aria-label={`View ${project.name} on GitHub`}
               >
                 View on GitHub <Icon name="external" />
+              </a>
+            )}
+            {project.archive && (
+              <a href={project.archive}>
+                Visit archive <Icon name="external" />
               </a>
             )}
           </div>

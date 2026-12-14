@@ -5,15 +5,16 @@ export interface Project {
   description: string;
   tools?: string;
   source?: `https://github.com/${string}`;
+  archive?: `https://${string}`;
 }
 
 export const projects: Project[] = [
   {
     name: "Blueprint",
     illustration: "plans",
-    summary: "Local-first learning app",
+    summary: "Learning planner",
     description:
-      "I built Blueprint so I wouldn’t have to keep telling my coding agents what I already know. The web app, CLI, and MCP server share one local record of my goals, skills, and what I still want to learn.",
+      "I built Blueprint to spend less time deciding what to learn next. I can map out the steps toward a goal, save resources along the way, and choose what I’ll work on this week.",
     tools: "TypeScript, React, Hono, SQLite",
     source: "https://github.com/simonteague6/Blueprint",
   },
@@ -31,7 +32,7 @@ export const projects: Project[] = [
     illustration: "servers",
     summary: "Self-hosted services",
     description:
-      "I run 30 containers across 14 Docker Compose projects on a bare-metal Ubuntu server. My 14.6 TiB RAID 5 array holds everything from my Immich photo library to Minecraft backups.",
+      "I use my Ubuntu server to back up photos, stream movies, and host Minecraft. I manage 30 containers across 14 Docker Compose projects.",
     tools: "Linux, Docker Compose, Tailscale, Cloudflare Tunnel",
   },
   {
@@ -49,6 +50,7 @@ export const projects: Project[] = [
     summary: "Next-word prediction",
     description:
       "For my Applied Linear Algebra class, I built a neural network that predicts which word comes next in a sequence.",
+    source: "https://github.com/simonteague6/next-word-nn",
   },
   {
     name: "Trackmaster 125 Archive",
@@ -56,13 +58,14 @@ export const projects: Project[] = [
     summary: "Family racing history",
     description:
       "I photographed my grandpa’s trophies and built a site to tell the story of his race car, the Trackmaster 125.",
+    archive: "https://simonteague6.github.io/trackmaster-125-archive/",
   },
   {
     name: "Jev Scam Detector",
     illustration: "phone",
     summary: "Live call analysis",
     description:
-      "At RowdyHacks XII, our team of four built a calling app that checks a shared transcript for signs of a scam every five seconds. I set up the starter app, deployment, and demo.",
+      "At RowdyHacks, my team built a browser app that transcribes both sides of a call. Jev flags possible scams as you talk and highlights the lines that raised suspicion.",
     tools: "Python, FastAPI, React, Whisper, Docker Compose",
     source: "https://github.com/SamuelSaylor/Jev-Scam-Detector",
   },
