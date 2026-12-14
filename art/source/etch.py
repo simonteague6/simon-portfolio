@@ -1,4 +1,4 @@
-import cairo as C, random, math, os, re
+import cairo as C, random, re
 from math import *
 from random import uniform as U, choice as pick
 from PIL import Image
@@ -114,10 +114,11 @@ def shadow(x,y,w,h,rot=0):
     E(0,0,1,1,R(0,0,1,('0e0c09',.96),('100f0b',.7),('0e0d0a',0)))
     end()
 def ground():
-    shadow(530,602,550,145,.03)
-    shadow(463,673,457,117,.078)
-    shadow(821,613,258,81,.02)
-    for x,y,w,h in [(436,604,418,102),(360,696,355,70),(824,611,257,56),(741,732,195,36),(563,768,166,27)]:
+    shadow(521,591,544,138,-.04)
+    shadow(530,678,459,88,-.19)
+    shadow(872,546,224,100)
+    shadow(870,737,219,66,.04)
+    for x,y,w,h in [(457,548,410,92),(425,657,378,71),(871,541,198,66),(865,737,198,53),(350,742,211,50)]:
         for i in range(int(h*5)):
             a=U(0,6.28);f=U(.01,1)**.65
             xx=x+cos(a)*f*w; yy=y+sin(a)*f*h
@@ -129,275 +130,23 @@ def ground():
         if (x-550)**2/554**2+(y-644)**2/161**2<1:
             line([(x,y),(x+U(1,8),y-U(.2,3.2))],(pick(['bc945c',black]),U(.26,.64)),U(.5,1.4))
 ground()
-shadow(449,584,357,75,.053)
-shadow(555,577,206,60,-.20)
-# Low plinth & feet
-P('M154 520 L657 469 L657 525 L541 639 Q534 646 517 644 L167 581 Q154 579 154 570 Z',L(162,521,635,612,'6c5338','b08a5d','674e34','281f17','60432c'),black,4)
-P('M520 643 L531 609 L658 497 L658 528 L542 640 Q536 645 520 643','261e16',black,2)
-for j in range(4):
-    line([(163,567+j*3),(519,632+j*3)],(black,.68),1.2)
-line('M166 577 L517 640 Q530 644 540 636 L654 531','ad8959',1.7)
-P([(453,631),(514,639),(512,648),(503,653),(455,644)],'100f0a',black,2)
-# top: roof and handle
-roof='M159 89 Q160 83 171 78 L309 18 Q316 14 334 15 L683 44 Q710 46 716 60 L575 146 Z'
-P(roof,L(440,17,430,132,'bfa47b','e7d1a1','f9e9b8','ffefc8'),ink,4)
-clip(roof)
-hatch(149,10,590,130,4.3,-25,.75,(sepia,.39))
-freckle(151,15,560,115,610,(sepia,.53),.8)
-for i in range(6):
-    line([(296+i*3,22+i*.9),(678,52+i*.9)],(bone,.79),1.05)
-for i in range(11):
-    x=244+i*7
-    line([(x,56+i*.49),(x+47,36+i*.54)],'775735',2.4)
-    line([(x,57.5+i*.49),(x+47,37.5+i*.54)],bone,1.4)
-P('M324 70 Q320 69 328 64 L381 41 Q387 39 401 40 L537 52 Q548 53 540 59 L493 82 Q488 85 475 84 Z',L(400,47,399,83,'221b13','54402b','826a47'),ink,2.3)
-P('M331 68 L381 45 Q386 43 392 44 L531 56 L484 76 Z','251f16')
-P('M333 71 L360 58 Q367 54 375 55 L506 67 L485 81 Z',L(410,58,409,77,'30251b','a97c4b','64452c'),ink,1.5)
-line('M326 72 L472 86 Q486 88 493 84 L543 60',bone,2.3)
-line('M310 17 L683 47','fff6d1',2.4)
-for i in range(10):
-    x=543+i*7.7
-    line([(x,80+i*.7),(x+45,59+i*.7)],ink,2.5)
-    line([(x,82+i*.7),(x+45,61+i*.7)],bone,1.6)
-end()
-side='M526 142 L695 50 C710 44 719 56 719 77 L714 460 Q714 484 700 497 L549 623 L519 596 Z'
-P(side,L(545,303,724,329,'735737','a18256','816441','9d7951','b19469'),black,4)
-clip(side)
-wash(L(647,68,629,570,('e4c390',.52),('88683d',.02),('321f14',.36),('372415',.78)))
-hatch(518,48,210,574,3.1,-62,1,(ink,.8),-7)
-hatch(521,56,209,575,4,31,.8,(ink,.52),4)
-hatch(513,290,209,352,4.2,91,1,(ink,.44),-2)
-freckle(520,30,230,560,2100,(black,.8))
-for j in range(13):
-    line([(714-j*1.25,60),(712-j*1.25,214),(708-j*1.25,443),(704-j*1.25,492)],(pick([ink,'f3ce8f']),.5),U(.56,1.35))
-line('M717 68 L712 465 Q711 483 700 494 L552 615','bf945b',2.7)
-line('M715 65 L711 465 Q710 476 702 487 L554 607',ink,1.6)
-# rear ventilation
-for i in range(17):
-    u=611+i*5.55
-    y=99-i*2.65
-    l=65-i*.31
-    line([(u+1.9,y+1),(u+.28,y+l)],'dcb581',1.7)
-    line([(u,y),(u-1.74,y+l)],black,3.95)
-    line([(u-.8,y+5),(u-2.35,y+l-4)],'44351f',1.05)
-    line([(u-2,y+l),(u,y+l+.46)],'f9dc9a',1.2)
-line('M604 177 L704 123', (ink,.74),1.24)
-for i in range(19):
-    u=594+i*5.72;y=503-i*4.52
-    line([(u+1.6,y),(u+.4,y+53)],'b28b5d',1.85)
-    line([(u,y),(u-1.2,y+52)],black,3.8)
-    line([(u-1.5,y+53),(u+.15,y+51.56)],'ddb77a',1.4)
-line('M580 568 L701 469',ink,1.4)
-end()
-# front shell return
-P('M174 78 L203 64 L595 101 Q610 103 610 122 L594 568 C593 587 567 607 546 622 L548 175 L161 83 Z',L(521,123,603,132,'715439','ab8e65','9a7c4f','b19566'),ink,3)
-P('M168 79 L204 63 L593 100 Q607 101 609 109 L555 142 Z',L(391,75,380,121,'ebd4a1','fff4c9'),ink,1.6)
-line('M176 78 L201 66 L592 103 Q602 104 604 109',bone,2.1)
-rs='M548 132 L599 105 Q609 108 608 128 L592 566 Q590 588 541 620 Z'
-clip(rs)
-wash(L(570,119,563,602,'caa675','96774c','785839','47341f'))
-hatch(535,94,83,535,3.05,-51,1,(ink,.7),3)
-hatch(537,116,74,506,4.1,31,.71,(ink,.62))
-for k in range(10):
-    line([(605-k*1.9,113+k),(588-k*1.95,582+k*2)],(pick(['ffe5ae',ink,ink]),.61),U(.7,1.2))
-end()
-line('M599 109 Q609 111 607 129 L591 562 Q591 582 569 600',black,2.1)
-line('M597 108 Q606 110 604 130 L588 564 Q587 582 569 597','d6ad77',1.8)
-# work with perspective in vertical strips of front
-def front(x0,y0,tilt=.103):
-    place(154+x0-y0*.034,85+x0*.101+y0*(.97+x0*.000135),1,tilt,-.034,.97+x0*.000135)
-# far edge actually ~622; compensate for slight keystone in bezels
-front(0,0,.135)
-def face(a):
-    return f'M{17+a} {a} L{393-a} {-13+a} Q{410-a} {-13+a} {410-a} {4+a} L{410-a} {484-a} Q{410-a} {502-a} {394-a} {502-a} L{17+a} {488-a} Q{a} {488-a} {a} {471-a} L{a} {18+a} Q{a} {a} {17+a} {a} Z'
-P(face(0),L(20,120,390,380,'ffebbe','dec090','ac8e62','947247'),black,4.3)
-clip(face(0))
-for j in range(1,12):
-    P(face(j),None,L(200,0,166,489,'fff9d8','e6c58f','957347','654526'),1.5)
-P(face(12),L(50,45,326,466,'fcebbe','f6e7c0','ecd6a8','d4b887','c3a574'))
-for i in range(13):
-    line([(i+1,19),(i+.3,460)],L(0,0,0,474,'fffad2','f6dcad','bc9561'),1.3)
-    line([(410-i,-1+i*.58),(409.8-i,486)],(pick(['e6c797','7c603e',ink]),.63),U(.67,1.3))
-line('M6 455 L6 20 Q6 6 22 6 L388 -7 Q401 -7 403 4','fffae2',4.25)
-line('M3 418 L3 22 Q3 4 19 4 L390 -9',bone,2)
-line('M11 21 Q11 12 19 12 L389 -1',('b37f47',.49),1.2)
-for i in range(5):
-    line([(8+i,482-i*1.8),(396,495-i*1.8)],(ink,.72),U(.6,1.35))
-line('M406 8 L406 485 Q406 498 395 498 L21 485',ink,1.25)
-line('M408 26 L408 486 Q408 500 395 500 L21 487','e9c88b',1.4)
-hatch(0,-16,414,518,4.4,-47,.6,L(14,122,322,495,(ink,.08),(ink,.13),(ink,.29),(ink,.57)),3,.21)
-freckle(0,-14,414,518,2100,(sepia,.42),.86)
-freckle(0,314,414,170,560,(bone,.74),.9)
-for x,y,w,h in [(0,4,14,477),(391,-12,18,500),(0,470,404,24)]:
-    freckle(x,y,w,h,350,(ink,.48),1.05)
-clip('M410 212 Q391 342 362 388 C342 398 321 443 244 481 L122 501 L415 523 Z')
-hatch(0,216,415,287,3.2,-47,1,(ink,.35),4,.17)
-hatch(0,352,415,160,4,30,.73,(ink,.33),-4,.2)
-end()
-end()
-end()
-front(25,31,.12)
-def crt(d,a=0):
-    l=d;t=d;b=300-d;r=360-d
-    k=25-.18*d
-    v=7+a
-    return [(l+k,t),(l+3,t+1,l+2,t+9,l,t+k),(l-v,82,l-v,218,l,b-k),(l+2,b-8,l+6,b-1,l+k,b),(100,b+v,260,b+v,r-k,b),(r-8,b-1,r-2,b-8,r,b-k),(r+v,218,r+v,82,r,t+k),(r-2,t+8,r-8,t,r-k,t),(260,t-v,100,t-v,l+k,t)]
-P(crt(-4),L(0,0,59,297,'ad8a55','d8be8b','fff4cb'),(sepia,.66),1.25)
-P(crt(-1),L(113,16,223,300,'795a3a','a17f53','e9cc97','fff1c4'),ink,2.7)
-for i in range(20):
-    P(crt(i),None,L(75,27,228,267,'392719','715939','ccb17f','ffefc6'),1.56)
-clip(crt(1))
-hatch(-8,-4,382,322,2.9,-60,.96,L(100,15,279,287,(black,.97),(ink,.44),(sepia,.26)),1)
-hatch(0,-13,369,325,3.16,37,.87,L(180,0,180,289,(ink,.92),(ink,.25),(ink,.12)))
-for i in [1,4,10,14,16]:
-    P(crt(i),None,(ink,.71),.91)
-freckle(0,0,367,300,1340,(ink,.74))
-end()
-P(crt(13,1),'352817',black,2.9)
-P(crt(16,1),L(132,0,180,310,'17160e','3d2d1f','b0915f'),ink,1.7)
-P(crt(19,2),'11140e',black,2.7)
-P(crt(22,3),R(136,174,223,'333c26','252f1b','1e2417','101109'),black,2)
-clip(crt(22,3))
-wash(L(130,16,130,280,('0b0f05',.84),('101408',.14),('172210',.09),('030603',.6)))
-E(74,76,118,121,R(83,78,110,('a8c450',.2),('a8c450',.07),('889d47',0)))
-for i in range(90):
-    y=22+i*2.94
-    b=(y-150)/13.7
-    line([(18,y),(106,y+b,260,y+b,344,y)],(pick(['151707','0e130a','b9bd80']),U(.096,.4)),U(.46,.95))
-for i in range(6):
-    P(crt(24+i*2,4),None,('080d03',.5),1.6)
-freckle(18,8,331,286,2700,('d7cd84',.2),.87)
-P('M8 11 L283 7 Q161 28 107 91 L33 212 L10 230 Z',L(30,23,117,96,('dfd7a3',.29),('dfd7a3',.053),('dfd7a3',0)))
-P('M46 23 Q125 11 221 17 L127 29 Q67 36 44 65 Q31 83 31 115 Q20 91 24 51 Q29 28 46 23',L(32,23,127,89,('dad599',.42),('baba92',.11),('aea775',0)))
-for i in range(19):
-    line([(i+20,184-i*6),(22+i,86-i*2,21+i,42+i*.41,52+i*2,27+i*.54)],('c0ba8d',U(.12,.41)),U(.38,1.7))
-P('M39 30 Q61 20 130 20 Q67 24 41 36 Q30 44 27 71 Q26 41 39 30',('fff5d2',.71))
-line('M66 22 C105 18 150 16 192 17',('e5e1a9',.51),1.8)
-line('M332 67 Q342 183 332 246 Q329 269 316 273 Q267 283 174 283',('a6a974',.52),1.76)
-line('M339 167 Q339 238 330 258',('e0dd95',.56),1.54)
-line('M324 256 Q321 272 295 275',('ebdf94',.41),2)
-for i in range(11):
-    line([(330-i*1.8,222+i*3),(329-i*2,274-i*.73,296-i*7,274-i*.47,227-i*4,280-i*.3)],('c5c383',U(.1,.33)),.95)
-end()
-place(56,57)
-for t,w in [(('cdff56',.06),24),(('cdff56',.13),15),(('d8ff6c',.8),9),('dfff8a',6)]:
-    line([(1,1),(20,16),(1,31)],t,w)
-    line([(32,33),(58,33)],t,w)
-for y in range(-3,39,3):line([(-6,y),(66,y)],('35441a',.27),.81)
-end()
-end()
-# slot and access pin
-front(200,378,.151)
-box(-4,-3,188,33,11,L(70,-2,70,30,'a38455','e1c38d','fce9bf'),('6c502d',.63),1.2)
-box(-1,-1,182,27,9,L(124,-1,124,26,'3d2c1d','957046','e6c389','fde8ae'),ink,2.2)
-rect(0,0,180,25,9);clip()
-hatch(0,0,181,27,3,-54,.9,(ink,.6))
-end()
-box(5,4,170,14,5,'100f0b',black,2.2)
-line([(10,15),(169,15)],('735635',.75),1.5)
-line([(17,19),(172,19)],bone,2.15)
-line([(8,1),(169,1)],(black,.84),1.6)
-for i in range(14):
-    x=U(12,170)
-    line([(x,13),(x+U(-1,5),13)],('efdb90',.43),.8)
-E(175,43,4.2,4.2,bone,('5e4029',.8),1.3)
-E(174,42,3.45,3.65,black)
-end()
-front(33,386,.15)
-for i in range(9):
-    u=i*6.9
-    box(u,0,5.3,34,2.55,'fff0b5')
-    box(u,-1.2,4,33.5,2,L(0,-1,0,35,'150f0a','322517','624d2d'),ink,1)
-    line([(u+2,26),(u+2,30)],'a48052',1)
-box(77,21,15,8,4,'ccaa70',sepia,1.4)
-box(78,22,12.5,5.5,2.6,'4e571f',black,1)
-line([(80,24),(86,24)],'ddf38a',2.15)
-end()
-def cord(p,w):
-    for v,f,h in [(4,1.3,('0c0a06',.7)),(0,1,black),(-.3,.73,'6a5335'),(-1,.51,'d2b17c'),(-2,.21,'ffe5ae')]:
-        place(0,v*w/10);line(p,h,w*f);end()
-cord('M150 543 C116 553 56 540 56 569 C56 594 149 592 170 597',10)
-for i in range(13):
-    x=78+i*5.25
-    y=585+sin((i/16)*2)*7
-    cord([(x-4,y),(x+9,y-17,x+14,y+10,x+5,y+8),(x-4,y+6,x-1,y-5,x+5,y-6)],6.8)
-shadow(944,625,142,34,.021)
-cord('M906 542 C1046 545 1072 602 1014 650 C949 703 813 629 748 690',9)
-# keyboard case
-shadow(357,714,342,60,.188)
-shadow(545,745,153,39,-.14)
-P('M44 658 L148 563 L646 650 Q656 652 656 657 L656 684 Q656 689 649 695 L563 782 Q559 786 548 785 L50 683 Q42 681 42 674 Z',L(340,630,322,740,'5a4026','dcb984','ab885c','765435'),black,4)
-P('M554 759 L655 656 L655 682 Q655 690 646 696 L562 782 L552 784 Z',L(555,739,647,709,'31251a','806644','463322'),black,2.3)
-clip('M556 758 L654 659 L654 683 L558 784 Z')
-hatch(538,648,130,150,3,94,1,(black,.8))
-hatch(538,648,130,150,3,14,1,(black,.75))
-end()
-for j in [0,2,6,9,12]:
-    line([(46,667+j),(549,768+j),(557,768+j),(653,669+j)],pick([ink,ink,'eac88e']),U(.81,1.6))
-line([(47,679),(551,781),(556,781),(652,683)],black,1.7)
-P('M46 653 L141 565 Q147 560 157 562 L651 650 Q659 652 651 661 L560 760 Q556 766 544 763 L49 664 Q38 662 46 653 Z',L(254,572,382,768,'f9e6b3','dec697','d5b481','bf9a6c'),ink,3)
-line('M48 655 L143 566 Q149 563 157 565 L648 652','ffedbe',2.3)
-line('M45 660 L544 760 Q551 762 557 759 L652 657','ffe7b4',3.4)
-line('M48 657 L544 757 Q550 759 554 756 L650 654',('6f4723',.72),1.1)
-P([(68,653),(146,572),(628,659),(549,751)],'241a11',sepia,2)
-for i in range(22):
-    x=72+i*22
-    line([(x,655+i*4.33),(x+22,659+i*4.33)],(ink,U(.23,.6)),U(.7,1.6))
-def key(x,y,w,g):
-    place(x,y,1,.18+y*.00007)
-    h=11
-    P([(0,13),(w-1,13),(w+13,0),(w+11,-h),(12,-h),(1,0)],'805a38',black,1.9)
-    P([(w-3,-3),(w+11,-h),(w+13,0),(w-1,13)],'392717',black,1.25)
-    for j in range(4):
-        line([(w+2+j*2.6,7-j*2.6),(w+1+j*2.6,-1-j*2.5)],('d6ab76',.73),.81)
-    P([(0,13),(w-1,13),(w-3,-2),(2,-2)],L(2,7,w-3,7,'95714a','b89564','725439') if not g else L(2,7,w-3,7,'be9e67','dcc594','946d42'),black,1.25)
-    for j in range(2,int(w),3):
-        line([(j,11),(j+U(-.2,3.6),U(2,8))],(ink,U(.37,.72)),U(.52,1.36))
-    line([(1,11),(w-1,11)],('311b0e',.83),1.15)
-    line([(2,10),(3,0)],'fbe6b2',1.4)
-    P(f'M3 1 Q1 1 3 -2 L12 -12 Q13 -13 {w-3} -13 L{w+8} -13 Q{w+13} -13 {w+10} -9 L{w-1} 1 Q{w-2} 2 {w-4} 2 Z',
-    L(4,-12,4,1,'c7b083','ffefc1','f4e1b8') if g else L(4,-12,4,1,'a07448','d3b67f','ead09b'),ink,1.5)
-    line([(4,0),(w-3,0),(w+8,-11)],'fff2c7',1.05)
-    if w<48:
-        for j in range(pick([1,2,2,3])):
-            x1=10+j*2.2
-            line([(x1,-5+U(-.4,1)),(x1+U(.5,4),-9)],(ink,.73),U(.73,1.36))
-    else:
-        line([(11,-5),(min(w-10,23),-5)],(ink,.61),1)
-    end()
-rows=[[1]*13+[2],[1.5]+[1]*12+[1.5],[1.8]+[1]*11+[2.2],[2.3]+[1]*10+[2.7],[1.4,1.2,1.4,6.9,1.5,1.2,1.4]]
-for j,row in enumerate(rows):
-    u=0
-    for i,t in enumerate(row):
-        dx=(31.25+j*.239)
-        key(152-j*19.9+u*dx,574+j*16.3+u*(5.61+j*.162),t*dx-2.6,t==1 or t>4)
-        u+=t
-# one-button mouse
-shadow(726,742,110,36,.01)
-shadow(720,749,87,27,.04)
-place(645,670,1,.131,-.05,1)
-for i in range(6):
-    line([(96-i*1.64,-2+i*1.85),(103-i*1.64,2+i*1.85)],pick([ink,ink,'daba84']),2.4)
-m='M8 43 L58 2 Q68 -6 92 -3 L121 1 Q140 3 137 26 Q137 35 126 47 L93 78 Q84 86 61 84 L18 80 Q-3 76 2 54 Q3 47 8 43 Z'
-P(m,L(1,60,135,15,'876841','d6bc8d','ab895c','4c3925','806442'),black,3.6)
-clip(m)
-hatch(-4,0,148,89,3,-66,1,(ink,.72))
-hatch(0,3,140,81,4,21,.8,(ink,.72))
-line('M0 62 Q4 75 26 75 L66 78 Q82 78 89 71 L127 35 Q139 24 137 14',black,3.3)
-line('M0 61 Q4 74 26 74 L66 77 Q82 77 89 70 L127 34 Q139 23 137 13',('f0c486',.8),1.3)
-end()
-mt='M10 38 L54 0 Q63 -8 85 -6 L118 -2 Q140 0 130 18 L94 57 Q85 71 57 69 L18 65 Q-5 62 10 38 Z'
-P(mt,R(34,23,89,'fff2c8','ebd4a3','b18b59'),ink,2.7)
-clip(mt)
-hatch(0,0,139,76,3,-48,.81,L(51,47,91,69,(sepia,.16),(ink,.72)))
-freckle(4,3,129,69,170,(ink,.34),.8)
-end()
-line('M6 54 Q6 47 14 39 L53 4 Q63 -5 80 -4',bone,2.5)
-P('M41 23 L64 3 Q66 1 72 1 L115 6 Q122 7 117 12 L97 31 Z','342b18',ink,2)
-P('M42 20 L61 2 Q65 -1 71 0 L114 4 Q122 5 115 11 L96 27 Z',L(74,0,71,26,'b59465','e3c992','ad8858'),ink,1.4)
-line('M44 20 L63 3 Q65 1 71 2 L115 6','f8deab',1.84)
-line([(44,24),(95,30)],black,1.1)
-end()
+
+random.seed(73)
+shadow(473,600,486,108,-.21)
+shadow(536,702,382,36,-.223)
+shadow(164,679,136,41,.95)
+for x,y,w,h in [(808,617,142,40),(319,743,146,49),(491,699,293,67),(907,567,143,28)]:
+    shadow(x,y,w,h,-.13)
+    for i in range(195):
+        a=U(0,6.28)
+        u=x+w*cos(a)*U(.27,1)
+        v=y+h*sin(a)*U(.27,1)
+        line([(u,v),(u+U(5,49),v+U(-3,1))],(pick([black,black,'c8a065','9f7746']),U(.09,.41)),U(.46,1.56))
+
+# Keep the original plant's random sequence independent of the desk objects.
+random.seed(403)
+random.getrandbits(32 * 242871)  # words consumed before the pot in the first plate
+place(72,-6,.933,0,0,.89)
 # wheel-thrown terra cotta
 shadow(870,616,171,45,-.06)
 place(854,410)
@@ -516,10 +265,6 @@ def leaf(x,y,X,Y,width,bow,light=1,fold=1,twist=.18,skew=0):
 def twig(p,w):
     for col,weight,v in [(black,w+2.3,0),('7f6939',w,0),('423921',.32*w,.23),('e2c580',.19*w,-.22)]:
         place(v*w,0);line(p,col,weight);end()
-clip(side)
-for x,y,r in [(686,250,104),(718,372,116),(697,205,103),(658,359,52)]:
-    E(x,y,r,r,R(x,y,r,('120d05',.85),('130f07',.46),('150e07',0)))
-end()
 leaf(839,358,954,210,46,-10,0,-1)
 leaf(855,310,904,171,44,20,0,-1)
 leaf(806,298,739,150,49,37,0,-1)
@@ -622,13 +367,286 @@ twig('M800 344 Q780 316 763 317',2.86)
 twig('M776 320 Q792 318 791 306',2.1)
 fruit(757,316,1.31,.87)
 fruit(787,301,-.71,.92)
-def save():
-    img.flush()
-    a=Image.frombuffer("RGBA",(W*S,H*S),img.get_data(),"raw","BGRa",0,1)
-    a.save('/tmp/opencode/etch.png',compress_level=1)
-    open('/tmp/opencode/etch.raw','wb').write(a.convert("RGBa").tobytes())
-    b=Image.new("RGB",a.size,'#212121')
-    b.paste(a,mask=a.getchannel('A'))
-    b.resize((1100,810),Image.Resampling.LANCZOS).save('/tmp/opencode/proof.png')
-    b.resize((570,420),Image.Resampling.LANCZOS).save('/tmp/opencode/small.png')
-save()
+end()
+
+# Pick up just the silhouettes of the foliage in the glass.
+foliage=C.ImageSurface(C.FORMAT_ARGB32,W*S,H*S)
+mirror=C.Context(foliage)
+mirror.set_source_surface(img,0,0)
+mirror.paint()
+
+# Both planes share a vanishing point and the same 655-unit hinge line.
+def lid(x,y,z=0):
+    d=1+.000133*x-.00008*y
+    return (29+(x+.12*y)/d,103+(.995*y-.137*x)/d+z)
+
+def deck(x,y,z=0):
+    d=1+.000133*x-.00008*431-.000215*y
+    return (29+(x+.12*431+.222*y)/d,103+(.995*431-.137*x+.302*y)/d+z)
+
+def panel(project,x,y,w,h,r,z=0):
+    # Project the control points too, so even the corner radii recede.
+    rect(x,y,w,h,r)
+    p=[]
+    for op,pts in c.copy_path():
+        if op==C.PATH_CLOSE_PATH:break
+        p.append(tuple(v for u,t in zip(pts[::2],pts[1::2]) for v in project(u,t,z)))
+    return p
+
+def local(project,x,y,z=0):
+    a,b=project(x,y,z)
+    u,v=project(x+1,y,z)
+    s,t=project(x,y+1,z)
+    place(a,b,u-a,v-b,s-a,t-b)
+
+random.seed(117)
+steel='b0a895'
+silver='ede3c7'
+glint='fff5d9'
+graphite='252420'
+umber='675645'
+
+# The back shell shows along the left edge, just beyond the polished lip.
+case=panel(lid,0,0,655,434,19)
+place(-8,-2)
+P(case,L(30,98,90,550,'f7e4b5','ad9980','625847','ad9472','4e402e'),black,4)
+clip(case)
+hatch(21,90,89,465,3,-42,1.18,(ink,.81))
+end()
+P(panel(lid,2,2,651,430,17),None,L(38,119,98,561,glint,steel,umber,'eac485'),1.7)
+end()
+P(case,L(25,109,577,386,silver,steel,umber,'76634b'),black,3.5)
+clip(case)
+hatch(19,13,697,545,3.4,-51,.95,(ink,.7))
+end()
+P(panel(lid,2,2,651,430,17),None,L(67,102,655,21,glint,'cab99c',glint,'bc956e'),3.7)
+P(panel(lid,5,5,645,424,14),L(167,68,398,477,'343328','22241b','13150f','302e23'),black,2)
+P(panel(lid,8,8,639,417,12),None,('bdae84',.38),1.35)
+P(panel(lid,13,15,629,393,9),None,L(337,60,399,481,'080905','554d39','c5b18c'),1.7)
+screen=panel(lid,14,16,627,390,8)
+P(screen,L(214,48,461,462,'323928','27311b','1d2817','1b2112'),black,3)
+clip(screen)
+wash(R(205,239,389,('7b8538',.12),('1b2014',.07),('070902',.26)))
+place(1456,149,-.94/S,-.032/S,-.1/S,.94/S)
+src(L(740*S,0,1100*S,0,('b0ac5c',.15),('99a059',.088),('a6a257',0)))
+c.mask_surface(foliage,0,0)
+end()
+# Broken, slanting window light on the matte glass.
+for x,w,a in [(267,408,.148),(298,16,.06),(477,135,.064)]:
+    pane=[lid(x-w,0),lid(x,0),lid(x-266,431),lid(x-w-266,431)]
+    P(pane,L(135,71,256,357,('f3e0a0',a),('dcda9d',a*.34),('c2b573',0)))
+    clip(pane)
+    hatch(25,42,449,427,3.6,-65,1.05,('eed99d',a),2,.24)
+    end()
+hatch(32,57,428,422,3.35,-67,.97,L(95,-216,-61,-44,('f5e7b3',.32),('ecd89a',.07),('fff2b0',0)),1,.16)
+for i in range(154):
+    y=15+i*2.6
+    line([lid(12,y),lid(643,y+U(-.6,.6))],(pick(['101405','0d1005','c9c587']),U(.04,.135)),U(.51,1.05))
+hatch(37,18,658,531,3.5,-44,1.15,L(74,-125,100,248,(ink,0),('090c03',.21),('060901',.6)),3,.21)
+hatch(38,23,653,506,4.4,38,.97,L(5,-113,252,-86,(ink,0),('090c03',.17),('060901',.47)),4,.16)
+freckle(41,24,658,512,5200,('ece098',.18),.87)
+P(screen,None,('0b1007',.62),5)
+end()
+# Camera and the two narrow seams around the display.
+local(lid,327.5,10)
+E(0,0,4.7,4.7,'100f0c','685f49',1)
+E(0,0,3,3,R(-1,-1,3.5,'7e8e69','262e1f','0a0c08'),black,1)
+E(-.8,-1,.9,.8,silver)
+end()
+line([lid(15,412),lid(640,412)],('cfbb8b',.46),1.25)
+line([lid(15,414),lid(640,414)],black,1.6)
+local(lid,65,69)
+for p in [[(0,0),(35,27),(0,54)],[(54,56),(99,56)]]:
+    line(p,'b1d45d',13)
+    line(p,'daff79',10)
+    line([(x,y-4) for x,y in p],('fcffb2',.9),1.8)
+end()
+
+# Undercut base: warm bounce from the desktop and ports on the near side.
+rim=panel(deck,0,0,655,450,18)
+for z,tone in [(25,black),(21,'4c3b29'),(19,umber)]:
+    P(panel(deck,4,4,647,442,17,z),tone,black,3)
+wall=[deck(0,17),deck(655,17),deck(655,431),
+      (*deck(655,431,19),*deck(653,450,18),*deck(638,450,18)),
+      deck(18,450,18),(*deck(6,450,18),*deck(0,444,18),*deck(0,432,18)),
+      deck(0,17,16)]
+P(wall,L(177,725,858,576,'66513e','bb9c70','79694e','978061','51412e'),black,2.7)
+clip(wall)
+P([deck(0,0),deck(0,450),deck(18,450,19),deck(0,450,24),deck(0,0,24)],'695238')
+hatch(83,424,798,365,3.1,-54,.91,(ink,.58))
+hatch(82,460,150,317,3.4,40,.86,(black,.45))
+for j,t,w in [(4,ink,1.6),(7,'efd098',1.7),(12,ink,.82),(15,'efc489',1.37)]:
+    P(panel(deck,0,0,655,450,18,j),None,(t,.72),w)
+end()
+for y,w in [(39,43),(101,32),(150,32)]:
+    x1,y1=deck(0,y,5)
+    x2,y2=deck(0,y+w,5)
+    place(x1,y1,(x2-x1)/w,(y2-y1)/w,0,1)
+    box(0,0,w,9,4,'171610','dec190',1.5)
+    box(2,.6,w-4,6,3,'080805',black,1.2)
+    line([(5,4),(w-6,4)],steel,1.5)
+    end()
+
+# Brushed aluminium. Two families of scratches, with denser cuts in shadow.
+P(rim,L(211,530,766,639,'f3e5c4','c1b79f','e6dabe','a99d85','82735e'),ink,3.5)
+clip(rim)
+wash(L(403,482,455,686,('261906',.74),('514532',.12),('e8d5ab',.06),('ffe6b1',.21)))
+hatch(74,416,821,346,3.6,-49,.84,L(-285,-103,159,204,(sepia,.32),(ink,.16),(ink,.64)),2,.17)
+hatch(75,415,835,354,3.5,32,.82,L(78,-64,238,-127,(ink,.02),(ink,.44)),2,.19)
+for i in range(440):
+    x,y=U(0,655),U(7,451)
+    line([deck(x,y),deck(x+U(7,136),y+U(-1,1))],(pick([glint,glint,sepia]),U(.07,.35)),U(.35,1.14))
+freckle(75,417,814,345,2500,(ink,.49),.81)
+P(panel(deck,2,3,651,444,16),None,L(192,744,851,602,glint,silver,glint,'d9bf93'),3.1)
+P(panel(deck,5,8,645,435,15),None,(ink,.55),.93)
+end()
+# Finger recess and trackpad, each following the front chamfer.
+P([deck(264,450),deck(271,439),deck(384,439),deck(391,450),deck(383,450,6),deck(272,450,6)],
+  L(539,666,542,681,'453c2b','726852','ddbe8d'),ink,1.7)
+line([deck(272,450,7),deck(383,450,7)],bone,1.7)
+pad=panel(deck,207,278,241,153,10)
+P(panel(deck,207,280,241,153,10,1),None,glint,2.2)
+P(pad,L(358,657,604,604,'c3b89e','dacbb0','afa38b'),ink,2.5)
+clip(pad)
+P(panel(deck,210,281,235,147,8),None,silver,1.9)
+hatch(339,553,294,166,4,-49,.71,(ink,.22),1,.15)
+freckle(355,563,259,147,338,(ink,.34),.89)
+end()
+
+# Piano hinge, with separate knuckles and hairline highlights.
+for a,b in [(28,628),(28,79),(577,628)]:
+    small=b-a<60
+    for z,t,w in [(0,black,13),(-1,umber if small else graphite,9),(-3,steel if small else '726853',2),(-4,glint if small else steel,1), (3,black,2)]:
+        line([deck(a,9,z),deck(b,9,z)],t,w)
+    for u in (a,a+4,b-4,b):
+        line([deck(u,9,-4),deck(u,9,5)],ink,1.3)
+
+# Key legends, cut on a three-column grid. No system fonts.
+letters={
+    'A':'6028 35','B':'02860 35','C':'2068','D':'067520','E':'2068 34',
+    'F':'206 34','G':'206854','H':'06 28 35','I':'17','J':'2873',
+    'K':'06 23 38','L':'068','M':'60428','N':'6082','O':'02860',
+    'P':'60253','Q':'02860 48','R':'60253 48','S':'203586','T':'02 17',
+    'U':'0682','V':'072','W':'06482','X':'08 26','Y':'042 47','Z':'0268',
+    '1':'317','2':'025368','3':'0286 45','4':'035 28','5':'203586',
+    '6':'206853','7':'027','8':'02860 35','9':'682035','0':'02860 26',
+    '-':'35','=':'02 68','[':'1067',']':'1287',';':'14 76',"'":'14',
+    ',':'47','/':'26','.':'78','←':'135 37','↑':'317 15','↓':'375 17',
+    '→':'153 57','↵':'253 37 13','⇧':'315 17 68','\\':'08','`':'04',
+    '▷':'0560','◁':'2382','+':'35 17','□':'02860','Ⅱ':'06 28'
+}
+def cap(x,y,w,h,label):
+    local(deck,x,y,-3)
+    box(-1,0,w+3,h+7,5,'17150e',('ffedc1',.84),1.75)
+    box(0,2,w+1,h+3,5,'30291e',black,1.9)
+    box(.4,.5,w,h,4,L(0,0,0,h,'736853','423d32','312e26'),black,1.65)
+    line([(1,h-6),(1,1),(w-5,1)],'c4b494',1.53)
+    line([(3,h-2),(w-4,h-2)],('b19f7b',.72),1.26)
+    for i in range(4):
+        u=U(1,w-8)
+        line([(u,h-4),(u+U(3,8),h-U(8,12))],(ink,.52),1.28)
+    if label in letters:
+        for stroke in letters[label].split():
+            line([(w/2+(int(n)%3-1)*4.4,h/2+(int(n)//3-1)*6.5) for n in stroke],silver,2.12)
+    elif label=='◯':
+        E(w/2,h/2,8,8,graphite,steel,1.5)
+    elif label:
+        line([(6,h/2),(16,h/2)],silver,1.88)
+    if label in ('F','J'):
+        line([(w/2-4,h-5),(w/2+4,h-5)],steel,1.7)
+    end()
+
+P(panel(deck,34,27,587,234,10),'8f826a',ink,2.4)
+P(panel(deck,37,31,581,227,8),None,'edd7ac',1.4)
+for x in (11,628):
+    local(deck,x,53)
+    for j in range(39):
+        for i in range(4):
+            E(4.6*i,5*j+i%2*2.5,1.22,1.62,graphite)
+    end()
+rows=[
+    [1.5]+[1]*12+[1.5],
+    [1]*13+[2],
+    [1.5]+[1]*12+[1.5],
+    [1.75]+[1]*11+[2.25],
+    [2.25]+[1]*10+[1.75,1],
+    [1,1,1,1.25,5.5,1.25,1,1,1,1]
+]
+labels=['•-+□•=/◁Ⅱ▷•-+◯','`1234567890-=←','→QWERTYUIOP[]\\','•ASDFGHJKL;\'↵','⇧ZXCVBNM,./⇧↑','•••• ••←↓→']
+for j,row in enumerate(rows):
+    assert sum(row)==15
+    x=40
+    y=35 if not j else 64+(j-1)*39
+    for w,label in zip(row,labels[j],strict=True):
+        cap(x,y,w*38.4-5.5,31 if j else 21,label)
+        x+=w*38.4
+
+# A soft leather commonplace book, with a sewn binding and linen elastic.
+shadow(887,762,207,44)
+shadow(812,744,178,35,.06)
+place(797,650,.875,.091,-.456,.43)
+cover='M10 0 L315 0 Q328 0 328 13 L328 189 Q328 204 313 204 L10 204 Q0 204 0 194 L0 12 Q0 0 10 0 Z'
+for z in [44,39]:
+    place(.52*z,z)
+    P(cover,'703619',black,4.8)
+    end()
+pages='M6 8 L314 8 Q322 8 322 21 L341 56 L341 223 Q341 240 333 240 L17 240 Z'
+P(pages,
+  L(200,196,197,242,'755431','edcf8b','b4925b','f3d899'),ink,3)
+clip(pages)
+P('M307 2 L353 4 L349 250 L335 244 Z',L(322,186,351,177,'593c1f','a57c4c','805a36'))
+for i in range(11):
+    y=203+i*3.3
+    x=319+i*1.72
+    line([(17+i*1.6,y),(x-7,y),(x,y,x+4,y-3,x+4,y-12),(x+4,8)],(ink,U(.28,.77)),U(.63,1.46))
+end()
+P('M11 0 Q-3 0 -3 11 L-3 196 Q-3 247 43 247 L22 195 L24 0 Z','532916',black,3)
+P('M97 221 L116 220 Q118 242 110 267 L103 256 L93 264 Q100 242 97 221','633320',black,2)
+line([(101,223),(99,255)],'cc9154',1.75)
+P(cover,L(52,15,197,240,'744329','a76235','864322','66331d','402417'),black,4.3)
+clip(cover)
+wash(R(97,60,209,('e8a669',.28),('b7703c',.09),(ink,.17)))
+hatch(-4,0,348,207,3.8,-52,1.04,(ink,.46),3,.12)
+hatch(-4,0,339,207,4,38,.97,(ink,.29),3,.18)
+freckle(0,0,333,200,2350,(black,.62),1.49)
+freckle(0,0,333,200,1080,('f1ba75',.64),1.1)
+P(cover,None,'dc9252',5)
+box(8,8,313,188,11,None,('522213',.81),2.4)
+c.set_dash([4,5])
+box(10,10,309,184,9,None,('e8b372',.77),1.6)
+c.set_dash([])
+for x,t,w in [(4,ink,2),(8,'e4a870',1.7),(21,ink,3.4),(25,'db9354',1.9),(28,sepia,1.4)]:
+    line([(x,0),(x,209)],t,w)
+end()
+P('M272 0 L290 0 L290 202 L312 246 L294 246 L272 202 Z','292118',black,3.2)
+for i in range(6):
+    x=274+i*2.6
+    line([(x,0),(x,201),(x+22,245)],pick([black,umber,'867054']),1)
+for i in range(76):
+    line([(273,2+i*2.6),(289,5+i*2.6)],(black,.73),1.2)
+end()
+
+# Brass barrel, knurled grip, pocket clip and a sliver of dark nib.
+place(787,727,.858,-.147,.17,.9)
+shadow(109,11,146,14)
+line([(16,6),(214,7)],('1e1007',.72),12)
+P([(-8,0),(18,-7),(19,7)],'dca450',black,2.5)
+line([(-11,.4),(-5,0)],black,3)
+brass=L(0,-9,0,9,'a36329','e2ac56','fff1a5','c58d3f','7a471c','422916','ba853c')
+box(16,-8,191,16,4,brass,black,2.4)
+box(147,-10,71,20,4,brass,black,2.5)
+for i in range(13):
+    x=21+2.6*i
+    line([(x,-6),(x,6)],(ink,.73),1.17)
+for x in [19,57,60,142,148,152,209,213]:
+    line([(x,-7),(x,7)],ink,1.57)
+    line([(x+1.7,-7),(x+1.7,3)],bone,1.1)
+line([(64,-3),(139,-3)],glint,1.44)
+for h,w in [(black,6),('e6bb65',2.8),(bone,1)]:
+    line('M158 -7 Q158 -11 163 -11 L202 -13 Q208 -13 209 -7',h,w)
+end()
+
+img.flush()
+a=Image.frombuffer("RGBA",(W*S,H*S),img.get_data(),"raw","BGRa",0,1)
+with open('etch.raw','wb') as f:
+    f.write(a.convert('RGBa').tobytes())
