@@ -24,7 +24,7 @@ float warp(float x,float y,int s) {
     return 1.55f*N(x,y,100,s)+1.05f*N(x,y,25,s+1)+.60f*N(x,y,7,s+2)+.42f*N(x,y,2.4,s+3);
 }
 int main() {
-    fread(image,sizeof(image),1,fopen("/tmp/opencode/etch.raw","rb"));
+    fread(image,sizeof(image),1,fopen("etch.raw","rb"));
     for(int y=6;y<H-6;y++)for(int x=6;x<W-6;x++){
         float a=x+warp(x,y,1),b=y+warp(x,y,6);
         int i=a,j=b;
@@ -48,5 +48,5 @@ int main() {
         }
         out[y][x].b[3]=roundf(l[3]);
     }
-    fwrite(out,sizeof(out),1,fopen("/tmp/opencode/study.raw","wb"));
+    fwrite(out,sizeof(out),1,fopen("study.raw","wb"));
 }
