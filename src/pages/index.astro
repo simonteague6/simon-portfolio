@@ -42,18 +42,14 @@ const profiles = [
     />
     <title>Simon Teague — Projects & Résumé</title>
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href="#main">
       Skip to content
     </a>
     <header>
-      <img
-        class="monogram"
-        src={`${base}monogram.svg`}
-        width="54"
-        height="48"
-        alt="Simon Teague"
-      />
+      <a class="wordmark" href="#top">
+        Simon
+      </a>
       <nav aria-label="Main">
         <a href="#projects">Projects</a>
         <a href="#resume">Résumé</a>
@@ -67,6 +63,19 @@ const profiles = [
         ))}
       </div>
     </header>
+    <script>
+      // Exclude the first pixel so the sticky header crosses the threshold.
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          entry.target.classList.toggle(
+            "at-top",
+            entry.intersectionRatio === 1,
+          );
+        },
+        { rootMargin: "-1px 0px 0px", threshold: 1 },
+      );
+      observer.observe(document.querySelector("header")!);
+    </script>
     <main id="main">
       <div class="intro">
         <div>

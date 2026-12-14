@@ -13,6 +13,12 @@ colors:
   sage: "#c3ce8f"
   cream: "#fffdf3"
 typography:
+  wordmark:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "clamp(1.75rem, 2.5vw, 2rem)"
+    fontWeight: 525
+    lineHeight: 1.08
+    letterSpacing: "-0.035em"
   display:
     fontFamily: "Source Serif 4, Georgia, serif"
     fontSize: "min(7vw, 5.625rem)"
@@ -101,7 +107,7 @@ Both variable fonts live in `public/fonts/`. Source Serif 4 sets names, headings
 
 ## Layout
 
-Center the page at `min(88%, 70rem)`. The intro splits evenly between text and art. At 62rem the actions tighten; at 46rem the name switches to `min(14vw, 5rem)` and the study centers below the text at up to 25rem. At 30rem the section links move below the monogram and social icons. At 23rem the actions tighten again.
+Center the page at `min(88%, 70rem)`. The intro splits evenly between text and art. At 62rem the actions tighten; at 46rem the name switches to `min(14vw, 5rem)` and the study centers below the text at up to 25rem. At 30rem the section links move below the wordmark and social icons. At 23rem the actions tighten again.
 
 ## Elevation & Depth
 
@@ -113,7 +119,7 @@ The primary action has soft corners. Sections stay open, with a 1px wheat rule a
 
 ## Components
 
-- **Header and actions** (`src/pages/index.astro`): The ST monogram faces three section links and a group of GitHub, LinkedIn and X icons. Text links underline on hover or focus. The résumé download sits beside the filled project action.
+- **Header and actions** (`src/pages/index.astro`): The ivory Simon wordmark links to the top. It faces three section links and the GitHub, LinkedIn and X icons. The header sits open above the study and gains a grainy charcoal background and fine wheat rule when it sticks. On hover or focus the wordmark warms to wheat and section links underline. The résumé download sits beside the filled project action.
 - **Study** (`public/study.webp`): A modern laptop and olive plant share the desk. Engraved hatching, print grain and softened ink edges give the drawing depth. Keep the transparent edges and intrinsic 1540 × 1134 dimensions. See [art notes](art/study.md).
 - **Projects** (`src/components/Projects.astro`): Native disclosures pair a 92 × 76 SVG from `public/marks/` with a name, summary and plus that turns into a minus. The first entry opens by default. Hover or focus warms the name; focus outlines the toggle. At 52rem the summary drops below the name. At 36rem the description loses its indent.
 - **Résumé** (`src/components/Resume.astro`): A sage PDF link ends the heading rule. One short paragraph covers education and advising. The skills definition list stacks at 48rem.

@@ -66,6 +66,7 @@
       }
     },
     "typographyMeta": {
+      "wordmark": { "displayName": "Wordmark", "purpose": "Simon’s first name links to the top of the page." },
       "display": { "displayName": "Display", "purpose": "Simon’s name in the introduction." },
       "section": { "displayName": "Section", "purpose": "Ruled headings for Projects, Résumé and Contact." },
       "project": { "displayName": "Project", "purpose": "Names in the project register." },
@@ -98,9 +99,9 @@
       "name": "Section navigation",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Three in-page links beside the social icons, moving to a separate row at 30rem.",
+      "description": "Three in-page links in the sticky header, moving below the Simon wordmark and social icons at 30rem.",
       "html": "<nav class='ds-nav' aria-label='Main'><a href='#projects'>Projects</a><a href='#resume'>Résumé</a><a href='#contact'>Contact</a></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;gap:clamp(1.5rem,3vw,2.5rem);font:475 1.125rem/1.52 'Source Sans 3',sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--paper,#f6edd9);text-decoration:underline 1px transparent;text-underline-offset:.3em}.ds-nav a:is(:hover,:focus-visible,:active){text-decoration-color:currentColor}.ds-nav a:focus-visible{outline:2px solid var(--wheat,#e0c698);outline-offset:5px}@media(max-width:46rem){.ds-nav{font-size:1rem;gap:clamp(.625rem,4vw,1.25rem)}}@media(prefers-reduced-motion:no-preference){.ds-nav a{transition:text-decoration-color 180ms}}"
+      "css": ".ds-nav{display:flex;align-items:center;gap:clamp(1.5rem,3vw,2.5rem);font:475 1.125rem/1.52 'Source Sans 3',sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:2.75rem;color:var(--paper,#f6edd9);text-decoration:underline 1px transparent;text-underline-offset:.3em}.ds-nav a:is(:hover,:focus-visible,:active){text-decoration-color:currentColor}.ds-nav a:focus-visible{outline:2px solid var(--wheat,#e0c698);outline-offset:5px}@media(max-width:46rem){.ds-nav{font-size:1rem;gap:clamp(.75rem,10vw - 2.25rem,1.25rem)}}@media(max-width:30rem){.ds-nav{justify-content:space-between}}@media(prefers-reduced-motion:no-preference){.ds-nav a{transition:text-decoration-color 180ms}}"
     },
     {
       "name": "View projects",
