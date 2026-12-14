@@ -5,6 +5,7 @@ import Resume from "../components/Resume.astro";
 import "../styles/site.css";
 
 const github = "https://github.com/simonteague6";
+const base = import.meta.env.BASE_URL;
 ---
 
 <!doctype html>
@@ -17,17 +18,17 @@ const github = "https://github.com/simonteague6";
       name="description"
       content="Simon Teague’s projects, résumé, and contact information. I study computer science at UTSA and build developer tools in San Antonio."
     />
-    <link rel="icon" href="/monogram.svg" type="image/svg+xml" />
+    <link rel="icon" href={`${base}monogram.svg`} type="image/svg+xml" />
     <link
       rel="preload"
-      href="/fonts/source-serif-4.woff2"
+      href={`${base}fonts/source-serif-4.woff2`}
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/fonts/source-sans-3.woff2"
+      href={`${base}fonts/source-sans-3.woff2`}
       as="font"
       type="font/woff2"
       crossorigin
@@ -41,7 +42,7 @@ const github = "https://github.com/simonteague6";
     <header>
       <img
         class="monogram"
-        src="/monogram.svg"
+        src={`${base}monogram.svg`}
         width="54"
         height="48"
         alt="Simon Teague"
@@ -67,14 +68,14 @@ const github = "https://github.com/simonteague6";
             <a class="primary" href="#projects">
               View projects <Icon name="down" />
             </a>
-            <a href="/simon_teague_resume.pdf" download>
+            <a href={`${base}simon_teague_resume.pdf`} download>
               Download résumé <Icon name="download" />
             </a>
           </div>
         </div>
         <img
           class="study"
-          src="/study.webp"
+          src={`${base}study.webp`}
           alt=""
           width="1540"
           height="1134"
