@@ -251,7 +251,7 @@ h1 {
   transition: transform 300ms var(--ease);
 }
 
-.primary:hover svg {
+.actions .primary:hover svg {
   transform: translateY(2px);
 }
 

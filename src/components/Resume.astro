@@ -1,13 +1,20 @@
 ---
 import Icon from "./Icon.astro";
+
+const resume = `${import.meta.env.BASE_URL}resume.pdf`;
 ---
 
 <section id="resume" aria-labelledby="resume-title">
   <div class="heading">
     <h2 id="resume-title">Résumé</h2>
-    <a href={`${import.meta.env.BASE_URL}simon_teague_resume.pdf`} download>
-      Download PDF <Icon name="download" />
-    </a>
+    <div class="pdf-actions">
+      <a class="primary" href={resume} target="_blank" rel="noopener">
+        View PDF <Icon name="external" />
+      </a>
+      <a href={resume} download="simon_teague_resume.pdf">
+        Download <Icon name="download" />
+      </a>
+    </div>
   </div>
   <p>
     I’m studying computer science at UTSA and expect to graduate in May 2029. As
@@ -42,10 +49,19 @@ import Icon from "./Icon.astro";
     margin: 0;
   }
 
-  a {
-    color: var(--sage);
+  .pdf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
     font-size: 1rem;
-    white-space: nowrap;
+  }
+
+  a {
+    min-height: 2.75rem;
+  }
+
+  .primary {
+    padding: 0.5rem 1rem;
   }
 
   p {
@@ -85,6 +101,13 @@ import Icon from "./Icon.astro";
 
     dd + dt {
       margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .heading {
+      flex-direction: column;
+      align-items: stretch;
     }
   }
 </style>

@@ -54,12 +54,28 @@ for (const [, target] of html.matchAll(/href="#([^"]*)"/g)) {
   assert.ok(target && html.includes(`id="${target}"`), `Missing #${target}`);
 }
 assert.ok(html.includes('href="mailto:simon@dashf.com"'));
-const resume = "simon_teague_resume.pdf";
-assert.ok(html.includes(`href="${base}${resume}"`));
+
+const resumeLinks = [
+  ...html.matchAll(/<a ([^>]*href="[^"]+\.pdf"[^>]*)>\s*([^<]+)/g),
+];
 assert.deepEqual(
-  await readFile(`dist/${resume}`),
-  await readFile(`public/${resume}`),
+  resumeLinks.map(([, , label]) => label.trim()),
+  ["View résumé", "View PDF", "Download"],
 );
+for (const [, attrs, label] of resumeLinks) {
+  assert.ok(attrs.includes(`href="${base}resume.pdf"`));
+  if (label.trim() === "Download") {
+    assert.match(attrs, /\bdownload="simon_teague_resume\.pdf"/);
+  } else {
+    assert.match(attrs, /\btarget="_blank"/);
+    assert.match(attrs, /\brel="noopener"/);
+    assert.doesNotMatch(attrs, /\bdownload\b/);
+  }
+}
+const resume = await readFile("public/resume.pdf");
+for (const file of ["resume.pdf", "simon_teague_resume.pdf"]) {
+  assert.deepEqual(await readFile(`dist/${file}`), resume, file);
+}
 
 const assets = [...html.matchAll(/(?:href|src)="(\/[^"]+)"/g)].map(
   ([, url]) => url,
