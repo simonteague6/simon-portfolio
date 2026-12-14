@@ -104,26 +104,27 @@ const profiles = [
       </div>
       <Projects />
       <Resume />
-    </main>
-    <footer id="contact">
-      <h2>Contact</h2>
-      <div class="reach">
-        <div>
-          <p>
-            I’m looking for a software engineering internship for summer 2027.
-          </p>
-          <a class="email" href="mailto:simon@dashf.com">
-            simon@dashf.com <Icon name="external" />
-          </a>
-        </div>
-        <div class="profiles">
-          {profiles.map(({ name, href }) => (
-            <a href={href}>
-              {name} <Icon name="external" />
+      <section id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="reach">
+          <div>
+            <p>
+              I’m looking for a software engineering internship for summer 2027.
+            </p>
+            <a class="email" href="mailto:simon@dashf.com">
+              simon@dashf.com <Icon name="external" />
             </a>
-          ))}
+          </div>
+          <div class="profiles">
+            {profiles.map(({ name, href }) => (
+              <a href={href}>
+                {name} <Icon name="external" />
+              </a>
+            ))}
+          </div>
         </div>
-      </div>
-    </footer>
+      </section>
+    </main>
+    <footer>© 2026 Simon Teague</footer>
   </body>
 </html>

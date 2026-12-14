@@ -34,8 +34,11 @@ projects.forEach(([name, url], index) => {
   }
 });
 
-for (const tag of ["header", "footer"]) {
-  const region = html.match(new RegExp(`<${tag}\\b.*?</${tag}>`, "s"))[0];
+for (const pattern of [
+  /<header\b.*?<\/header>/s,
+  /<section id="contact".*?<\/section>/s,
+]) {
+  const region = html.match(pattern)[0];
   assert.deepEqual(
     [...region.matchAll(/href="(https:[^"]+)"/g)].map((match) => match[1]),
     [
@@ -43,7 +46,7 @@ for (const tag of ["header", "footer"]) {
       "https://www.linkedin.com/in/simon-teague-596184381/",
       "https://x.com/SimonTeague6",
     ],
-    tag,
+    pattern.source,
   );
 }
 

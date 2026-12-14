@@ -255,8 +255,7 @@ h1 {
   transform: translateY(2px);
 }
 
-section + section,
-footer {
+section + section {
   margin-top: clamp(4rem, 7vw, 6rem);
 }
 
@@ -297,6 +296,13 @@ h2::after {
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   color: var(--sage);
   letter-spacing: -0.025em;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-block: 1.5rem;
+  color: var(--muted);
+  font-size: 1rem;
 }
 
 @media (max-width: 62rem) {
