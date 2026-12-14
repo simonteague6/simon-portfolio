@@ -9,7 +9,7 @@ import Icon from "./Icon.astro";
     <details open={index === 0}>
       <summary>
         <img
-          src={`/marks/${project.illustration}.svg`}
+          src={`${import.meta.env.BASE_URL}marks/${project.illustration}.svg`}
           width="92"
           height="76"
           loading={index === 0 ? "eager" : "lazy"}

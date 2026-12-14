@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const html = await readFile("dist/index.html", "utf8");
+const base = (process.env.PAGES_BASE_PATH || "/").replace(/\/?$/, "/");
 const entries = html.match(/<details\b.*?<\/details>/gs) ?? [];
 const projects = [
   ["Blueprint", "https://github.com/simonteague6/Blueprint"],
@@ -50,9 +51,23 @@ for (const [, target] of html.matchAll(/href="#([^"]*)"/g)) {
   assert.ok(target && html.includes(`id="${target}"`), `Missing #${target}`);
 }
 assert.ok(html.includes('href="mailto:simon@dashf.com"'));
-const resume = "/simon_teague_resume.pdf";
-assert.ok(html.includes(`href="${resume}"`));
+const resume = "simon_teague_resume.pdf";
+assert.ok(html.includes(`href="${base}${resume}"`));
 assert.deepEqual(
-  await readFile(`dist${resume}`),
-  await readFile(`public${resume}`),
+  await readFile(`dist/${resume}`),
+  await readFile(`public/${resume}`),
 );
+
+const assets = [...html.matchAll(/(?:href|src)="(\/[^"]+)"/g)].map(
+  ([, url]) => url,
+);
+const stylesheet = assets.find((url) => url.endsWith(".css"));
+assert.ok(stylesheet, "Missing stylesheet");
+const css = await readFile(`dist/${stylesheet.slice(base.length)}`, "utf8");
+for (const [, url] of css.matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
+  assets.push(url);
+}
+for (const url of assets) {
+  assert.ok(url.startsWith(base), `Asset ${url} is outside ${base}`);
+  await readFile(`dist/${url.slice(base.length)}`);
+}
