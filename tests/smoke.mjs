@@ -83,6 +83,8 @@ const assets = [...html.matchAll(/(?:href|src)="(\/[^"]+)"/g)].map(
 const stylesheet = assets.find((url) => url.endsWith(".css"));
 assert.ok(stylesheet, "Missing stylesheet");
 const css = await readFile(`dist/${stylesheet.slice(base.length)}`, "utf8");
+assert.match(css, /carbon\.png/);
+assert.doesNotMatch(html, /study\.webp|\/marks\/|id="chooser"/);
 for (const [, url] of css.matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
   assets.push(url);
 }

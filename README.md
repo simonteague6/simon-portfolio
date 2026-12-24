@@ -27,11 +27,10 @@ Other scripts from `package.json`:
 
 ## Editing content
 
-- Project entries live in `src/data/projects.ts`. Each has a name, illustration mark, summary, description, and optional tools, source, or archive links.
+- Project entries live in `src/data/projects.ts`. Each has a name, summary, description, and optional tools, source, or archive links.
 - Page structure and copy are in `src/pages/index.astro` and the components in `src/components/`. Styles are in `src/styles/site.css`.
 - The résumé PDF is `public/resume.pdf`. The build also copies it to `simon_teague_resume.pdf` for the legacy URL.
-- Project marks are SVGs in `public/marks/`. The hero illustration source and reproduction steps are in `art/source/REPRODUCE.md`.
-- Design notes and tokens are in `DESIGN.md` and `PRODUCT.md`.
+- The static Carbon texture is `public/carbon.png`. The current Cedar palette is in `src/styles/site.css`.
 
 ## Deployment
 
