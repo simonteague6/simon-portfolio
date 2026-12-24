@@ -78,7 +78,7 @@ for (const file of ["resume.pdf", "simon_teague_resume.pdf"]) {
 }
 
 const assets = [...html.matchAll(/(?:href|src)="(\/[^"]+)"/g)].map(
-  ([, url]) => url,
+  ([, url]) => url.split("?")[0],
 );
 const stylesheet = assets.find((url) => url.endsWith(".css"));
 assert.ok(stylesheet, "Missing stylesheet");
